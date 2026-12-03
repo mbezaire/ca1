@@ -33,6 +33,9 @@ jobs:
         
     - name: Compile some mod files
       run: |
+        
+        # Note: sgate.mod etc are not required for omv tests and throw an error on later NEURON versions
+        rm sgate.mod xtra.mod repeatconn.mod mynetstim.mod
         if [[  ${{ matrix.engine }} == *"NEURON"* ]]; then omv install NEURON; cd NeuroML2; nrnivmodl .. ; fi
 
         
